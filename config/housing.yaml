@@ -1,0 +1,17 @@
+# California Housing Regression Configuration
+project_name: "california_housing"
+random_seed: 42
+
+paths:
+  processed_train: "data/housing/processed/train.csv"
+  processed_test: "data/housing/processed/test.csv"
+  model_dir: "models/housing"
+  reports_dir: "reports"
+
+data:
+  target: "MedHouseVal"
+  test_size: 0.20
+
+models:
+  regularization_alphas: [0.01, 0.1, 1.0, 10.0, 100.0]
+

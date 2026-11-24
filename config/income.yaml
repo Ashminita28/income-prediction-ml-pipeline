@@ -1,0 +1,23 @@
+# Adult Census Income Configuration
+project_name: "employee_income"
+random_seed: 42
+
+paths:
+  raw: "data/income/raw/adult.csv"
+  interim: "data/income/interim/adult_cleaned.csv"
+  processed_train: "data/income/processed/train.csv"
+  processed_test: "data/income/processed/test.csv"
+  model_dir: "models/income"
+  reports_dir: "reports"
+
+data:
+  target: "income"
+  positive_class: ">50K"
+  test_size: 0.20
+  stratify: true
+  drop_columns: ["fnlwgt", "education"]
+
+models:
+  decision_thresholds: [0.3, 0.4, 0.5, 0.6, 0.7]
+  cv_folds: 5
+
